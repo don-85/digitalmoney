@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Money | Kampala OTC & Agent Banking</title>
+  <meta name="description" content="Fast, secure digital transactions in Uganda - Crypto trading, agent banking, and mobile money services">
+  
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #FFD700;
+      --gold-dark: #B8860B;
+      --blue: #1764F3;
+      --blue-light: #4A90E2;
+      --blue-dark: #0D47A1;
+      --black: #000000;
+      --black-light: #1A1A1A;
+      --black-dark: #000000;
+      --white: #FFFFFF;
+      --white-light: #F5F5F5;
+      --white-dark: #E0E0E0;
+      --gradient-primary: linear-gradient(135deg, var(--gold) 0%, var(--blue) 100%);
+      --gradient-dark: linear-gradient(135deg, var(--black) 0%, var(--black-light) 100%);
+      --gradient-gold: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-dark) 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--white);
+      background: var(--black);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1rem 0;
+      transition: all 0.3s ease;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .navbar.scrolled {
+      padding: 0.7rem 0;
+      background: rgba(0, 0, 0, 0.98);
+    }
+
+    .navbar-brand {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-link {
+      font-weight: 500;
+      margin: 0 0.5rem;
+      position: relative;
+      padding: 0.5rem 1rem !important;
+      transition: all 0.3s ease;
+      color: var(--white) !important;
+    }
+
+    .nav-link:hover {
+      color: var(--gold) !important;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 70%;
+    }
+
+    .navbar-toggler {
+      border: 1px solid var(--gold);
+      padding: 0.5rem;
+      transition: all 0.3s ease;
+      color: var(--gold);
+    }
+
+    .navbar-toggler:focus {
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      background: var(--gradient-dark);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(23, 100, 243, 0.15) 0%, transparent 50%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(45deg, var(--white) 30%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    .btn-primary {
+      background: var(--gradient-primary);
+      border: none;
+      padding: 1rem 2.5rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+      color: var(--white);
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn-primary:hover::after {
+      left: 100%;
+    }
+
+    .btn-outline-light {
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+    }
+
+    .btn-outline-light:hover {
+      background: var(--gold);
+      color: var(--black);
+      border-color: var(--gold);
+    }
+
+    /* Sections */
+    section {
+      padding: 6rem 0;
+      position: relative;
+    }
+
+    .text-gradient {
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Cards */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      transition: all 0.4s ease;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+      transition: left 0.5s;
+    }
+
+    .glass-card:hover::before {
+      left: 100%;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--blue);
+      box-shadow: 0 15px 35px rgba(23, 100, 243, 0.2);
+    }
+
+    .glass-card i {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .glass-card h5 {
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+      color: var(--white);
+    }
+
+    .glass-card p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.95rem;
+    }
+
+    /* Contact Form */
+    .glass-form {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+    }
+
+    .form-control {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--white);
+      padding: 0.75rem 1.25rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--blue);
+      color: var(--white);
+      box-shadow: 0 0 0 3px rgba(23, 100, 243, 0.2);
+    }
+
+    .form-control::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Contact Info */
+    .contact-info p {
+      font-size: 1.1rem;
+      margin: 0.5rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.75rem;
+      color: var(--white);
+    }
+
+    .contact-info i {
+      color: var(--gold);
+      font-size: 1.25rem;
+    }
+
+    /* WhatsApp Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(45deg, var(--blue), var(--blue-dark));
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      text-decoration: none;
+      box-shadow: 0 5px 20px rgba(23, 100, 243, 0.3);
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1) rotate(10deg);
+      box-shadow: 0 8px 25px rgba(23, 100, 243, 0.4);
+      background: linear-gradient(45deg, var(--blue-dark), var(--blue));
+    }
+
+    /* Footer */
+    footer {
+      background: var(--black);
+      padding: 2rem 0;
+      border-top: 2px solid var(--gold);
+    }
+
+    footer p {
+      color: var(--white);
+      margin: 0;
+    }
+
+    footer a {
+      color: var(--gold) !important;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--blue) !important;
+      text-decoration: underline;
+    }
+
+    /* Social Icons */
+    .bi-facebook {
+      color: var(--blue);
+    }
+
+    .bi-twitter {
+      color: var(--blue-light);
+    }
+
+    .bi-linkedin {
+      color: var(--blue);
+    }
+
+    .bi-instagram {
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Stats */
+    .stats {
+      padding: 4rem 0;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 30px;
+      margin: 2rem auto;
+      border: 1px solid var(--gold);
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 800;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.7);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 0.5rem;
+    }
+
+    /* List Items */
+    .list-unstyled li {
+      color: var(--white);
+    }
+
+    .bi-check-circle-fill {
+      color: var(--gold) !important;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero p {
+        font-size: 1.1rem;
+        padding: 0 1rem;
+      }
+      
+      section {
+        padding: 4rem 0;
+      }
+      
+      .glass-card {
+        margin-bottom: 1.5rem;
+      }
+      
+      .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+        bottom: 20px;
+        right: 20px;
+      }
+      
+      .contact-info p {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      
+      .btn-primary {
+        padding: 0.75rem 1.5rem;
+      }
+      
+      .navbar-brand {
+        font-size: 1.5rem;
+      }
+      
+      .stat-number {
+        font-size: 2.5rem;
+      }
+    }
+
+    /* Animation classes */
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .delay-1 { animation-delay: 0.2s; }
+    .delay-2 { animation-delay: 0.4s; }
+    .delay-3 { animation-delay: 0.6s; }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <i class="bi bi-currency-bitcoin me-2"></i>Digital Money
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <i class="bi bi-list fs-4"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="fade-in-up" data-aos="fade-up" data-aos-duration="800">
+          Empowering Your Digital Transactions
+        </h1>
+        <p class="lead fade-in-up delay-1" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+          Fast • Secure • Transparent — From Crypto to Mobile Money<br>
+          Your trusted partner for digital financial services in Uganda
+        </p>
+        <div class="fade-in-up delay-2" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+          <a href="#contact" class="btn btn-primary btn-lg px-4">
+            Get Started <i class="bi bi-arrow-right ms-2"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div class="container">
+      <div class="row text-center">
+        <div class="col-md-3 col-6 mb-4" data-aos="fade-up">
+          <div class="stat-item">
+            <span class="stat-number" data-count="5000">0</span>
+            <span class="stat-label">Happy Clients</span>
+          </div>
+        </div>
+        <div class="col-md-3 col-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="stat-item">
+            <span class="stat-number" data-count="500">0</span>
+            <span class="stat-label">Transactions Daily</span>
+          </div>
+        </div>
+        <div class="col-md-3 col-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="stat-item">
+            <span class="stat-number" data-count="100">0</span>
+            <span class="stat-label">Agent Partners</span>
+          </div>
+        </div>
+        <div class="col-md-3 col-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="stat-item">
+            <span class="stat-number" data-count="5">0</span>
+            <span class="stat-label">Years Experience</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-5">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
+          <h2 class="fw-bold mb-4 text-gradient">About Us</h2>
+          <p class="lead mb-4">
+            <strong>Digital Currency Limited</strong>, trading as <strong>Digital Money</strong>, is a licensed financial services company based at 
+            <strong>Plot 13B Parliamentary Avenue, Kampala</strong>.
+          </p>
+          <p>
+            We provide reliable OTC crypto trading, agent banking with top banks, and seamless mobile money transactions across Uganda. 
+            With years of experience and a commitment to excellence, we've become the preferred choice for digital financial services.
+          </p>
+          <div class="mt-4">
+            <a href="#contact" class="btn btn-outline-light">
+              Learn More <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="glass-card p-5">
+            <h4 class="mb-4">Why Choose Us?</h4>
+            <ul class="list-unstyled">
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-3"></i> Licensed & Regulated Services</li>
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-3"></i> Fast & Secure Transactions</li>
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-3"></i> Competitive Exchange Rates</li>
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-3"></i> 24/7 Customer Support</li>
+              <li class="mb-3"><i class="bi bi-check-circle-fill text-success me-3"></i> Multiple Payment Options</li>
+              <li><i class="bi bi-check-circle-fill text-success me-3"></i> Nationwide Agent Network</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="py-5 bg-dark">
+    <div class="container">
+      <h2 class="fw-bold mb-5 text-center text-gradient" data-aos="fade-up">Our Services</h2>
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+          <div class="glass-card h-100 p-4">
+            <i class="bi bi-currency-exchange display-4"></i>
+            <h5 class="mt-3">OTC P2P Crypto Trading</h5>
+            <p>Exchange your cryptocurrencies instantly with top-tier security and best market rates. Support for Bitcoin, Ethereum, USDT, and more.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="glass-card h-100 p-4">
+            <i class="bi bi-bank display-4"></i>
+            <h5 class="mt-3">Agent Banking</h5>
+            <p>Deposit, withdraw, and manage your bank accounts conveniently through our extensive network of partner agents across Uganda.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="glass-card h-100 p-4">
+            <i class="bi bi-phone display-4"></i>
+            <h5 class="mt-3">Mobile Money Services</h5>
+            <p>Send and receive funds via MTN, Airtel, and other mobile money networks with competitive rates and instant processing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-5">
+    <div class="container">
+      <h2 class="fw-bold mb-5 text-center text-gradient" data-aos="fade-up">Contact Us</h2>
+      <div class="row justify-content-center">
+        <div class="col-lg-8" data-aos="fade-up">
+          <div class="row">
+            <div class="col-md-6 mb-4">
+              <div class="glass-form h-100 p-4">
+                <h4 class="mb-4">Get in Touch</h4>
+                <form action="mailer.php" method="POST" id="contactForm">
+                  <div class="mb-3">
+                    <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+                  </div>
+                  <div class="mb-3">
+                    <input type="email" name="email" class="form-control" placeholder="Your Email" required>
+                  </div>
+                  <div class="mb-3">
+                    <input type="tel" name="phone" class="form-control" placeholder="Phone Number">
+                  </div>
+                  <div class="mb-3">
+                    <textarea name="message" rows="4" class="form-control" placeholder="Your Message" required></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary w-100">
+                    Send Message <i class="bi bi-send ms-2"></i>
+                  </button>
+                </form>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="glass-card h-100 p-4">
+                <h4 class="mb-4">Contact Information</h4>
+                <div class="contact-info mb-4">
+                  <p><i class="bi bi-geo-alt-fill"></i> Plot 13B Parliamentary Avenue, Kampala</p>
+                  <p><i class="bi bi-envelope-fill"></i> info@digitalmoney.co.ug</p>
+                  <p><i class="bi bi-telephone-fill"></i> +256 700 123 456</p>
+                  <p><i class="bi bi-clock-fill"></i> Mon - Sat: 8:00 AM - 8:00 PM</p>
+                </div>
+                <div class="mt-4">
+                  <h5 class="mb-3">Follow Us</h5>
+                  <div class="d-flex gap-3">
+                    <a href="#" class="text-decoration-none">
+                      <i class="bi bi-facebook fs-4"></i>
+                    </a>
+                    <a href="#" class="text-decoration-none">
+                      <i class="bi bi-twitter fs-4"></i>
+                    </a>
+                    <a href="#" class="text-decoration-none">
+                      <i class="bi bi-linkedin fs-4"></i>
+                    </a>
+                    <a href="#" class="text-decoration-none">
+                      <i class="bi bi-instagram fs-4"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/256700123456?text=Hello%20Digital%20Money%2C%20I%27d%20like%20assistance." 
+     class="whatsapp-float" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+
+  <footer class="py-4">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start">
+          <p class="mb-0">© <span id="year"></span> Digital Currency Limited | All Rights Reserved</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+          <p class="mb-0">
+            <a href="#" class="text-decoration-none text-light me-3">Privacy Policy</a>
+            <a href="#" class="text-decoration-none text-light">Terms of Service</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    // Initialize AOS
+    AOS.init({
+      duration: 800,
+      once: true,
+      offset: 100
+    });
+
+    // Update year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if(targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if(targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Stats counter animation
+    function animateStats() {
+      const statNumbers = document.querySelectorAll('.stat-number');
+      statNumbers.forEach(stat => {
+        const target = parseInt(stat.getAttribute('data-count'));
+        const increment = target / 100;
+        let current = 0;
+        
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            current = target;
+            clearInterval(timer);
+          }
+          stat.textContent = Math.floor(current);
+        }, 20);
+      });
+    }
+
+    // Intersection Observer for stats animation
+    const statsSection = document.querySelector('.stats');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateStats();
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    if(statsSection) {
+      observer.observe(statsSection);
+    }
+
+    // Form submission
+    document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+      e.preventDefault();
+      // Add your form submission logic here
+      const formData = new FormData(this);
+      
+      // Simulate submission
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      
+      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Sending...';
+      submitBtn.disabled = true;
+      
+      setTimeout(() => {
+        alert('Thank you for your message! We will contact you soon.');
+        this.reset();
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
